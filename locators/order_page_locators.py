@@ -26,4 +26,4 @@ class OrderPageLocators:
 
     # Подтверждение заказа
     CONFIRM_ORDER_BUTTON = [By.XPATH, "//button[text()='Да']"]
-    CHECK_ORDER_STATUS = [By.XPATH, ".//*[text()='Посмотреть статус']"]
+    CHECK_ORDER_STATUS = [By.XPATH, "//button[text()='Посмотреть статус']"]

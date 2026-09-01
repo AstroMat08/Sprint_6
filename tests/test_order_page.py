@@ -10,7 +10,7 @@ class TestOrderPageOrder:
 
     @allure.title('Проверка флоу позитивного сценария оформления заказа')
     @allure.description('Тест-сьют на сквозное тестирование функциональности оформления заказа из двух точек входа')
-    @pytest.mark.parametrize('button, test_data', [(MainPageLocators.ORDER_BUTTON_UP, TestData.test_user1),
+    @pytest.mark.parametrize('button, test_data', [(MainPageLocators.ORDER_BUTTON_HEADER, TestData.test_user1),
                                                    (MainPageLocators.ORDER_BUTTON_MIDDLE, TestData.test_user2)])
     def test_order_all_fields_success(self, driver, button, test_data):
         order_page = OrderPage(driver)

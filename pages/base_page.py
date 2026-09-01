@@ -7,6 +7,7 @@ import allure
 class BasePage:
     def __init__(self, driver):
         self.driver = driver
+        self.wait = WebDriverWait(driver, 20)
     
     @allure.step("Пролистать до элемента")
     def scroll_to_element(self, locator):
@@ -19,7 +20,8 @@ class BasePage:
 
     @allure.step("Клик на элемент")
     def click_on_element(self, locator):
-        self.driver.find_element(*locator).click()
+        element = self.wait.until(expected_conditions.element_to_be_clickable(locator))
+        element.click()
 
     @allure.step("Найти элемент")
     def find_element(self, locator):
